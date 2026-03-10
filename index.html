@@ -1,1 +1,83 @@
-Dũng Gay
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bạn nhận được một món quà!</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: black;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Lớp phủ để lừa người dùng click */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            cursor: pointer;
+            color: white;
+            text-align: center;
+        }
+
+        .gift-box {
+            font-size: 100px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        #overlay:hover .gift-box {
+            transform: scale(1.1);
+        }
+
+        iframe {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startRickRoll()">
+        <div class="gift-box">🎁</div>
+        <h1>Bạn có 1 món quà mới!</h1>
+        <p>Bấm vào hộp quà để mở</p>
+    </div>
+
+    <div id="video-container"></div>
+
+    <script>
+        function startRickRoll() {
+            // Ẩn lớp phủ
+            document.getElementById('overlay').style.display = 'none';
+
+            // Chèn video Rick Roll (autoplay và có tiếng)
+            const container = document.getElementById('video-container');
+            container.innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=0&showinfo=0&rel=0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+
+            // Hoặc nếu bạn muốn chuyển hướng hẳn sang link YouTube:
+            // window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+        }
+    </script>
+</body>
+</html>
